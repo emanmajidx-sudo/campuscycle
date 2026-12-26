@@ -1,0 +1,8 @@
+.app { max-width: 1100px; margin: 0 auto; padding: 16px; text-align: left; }
+.navbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  padding: 12px 0; border-bottom: 1px solid #444; margin-bottom: 24px; }
+.brand { font-weight: 700; font-size: 1.2rem; margin-right: 16px; }
+.link { padding: 6px 12px; border-radius: 6px; text-decoration: none; color: inherit; }
+.link:hover { background: rgba(127, 127, 127, 0.2); }
+.link.active { background: #646cff; color: white; }
+.content { padding: 8px 0; }
