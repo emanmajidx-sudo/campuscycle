@@ -1,0 +1,12 @@
+Title: Bicycle-Sharing Systems Overview
+Source: https://en.wikipedia.org/wiki/Bicycle-sharing_system
+
+A bicycle-sharing system lets people rent a bicycle for a short trip and return it at the 
+same or another station. Users usually unlock a bike with an app or a card and pay per 
+trip or through a membership. These systems are mainly used for short city trips, for 
+commuting, and for the first or last part of a longer journey by public transport.
+
+Operators need to know when and where demand is high so that enough bikes are available. 
+Demand changes by hour of day, day of week, season, and weather. Studying past rental 
+counts helps operators plan how many bikes to place, when to do maintenance, and how to 
+move bikes between stations.

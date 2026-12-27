@@ -1,0 +1,23 @@
+Title: CampusCycle Dataset Documentation (Bike Sharing Demand)
+Source: https://www.kaggle.com/c/bike-sharing-demand
+
+This project uses the training file of the Kaggle Bike Sharing Demand competition. It contains hourly rental records from 1 January 2011 to 19 December 2012, with 10,886 rows and 12 original columns.
+
+Columns:
+- datetime: date and hour of the record.
+- season: 1 = spring, 2 = summer, 3 = fall, 4 = winter.
+- holiday: whether the day is a holiday.
+- workingday: whether the day is neither a weekend nor a holiday.
+- weather: 1 = clear, 2 = mist, 3 = light snow or rain, 4 = heavy rain or snow.
+- temp: temperature in Celsius.
+- atemp: feels-like temperature in Celsius.
+- humidity: relative humidity.
+- windspeed: wind speed.
+- casual: rentals by non-registered users.
+- registered: rentals by registered users.
+- count: total rentals, equal to casual plus registered. This is the prediction target.
+
+Data quality notes: there are no missing values and no duplicate rows. Some windspeed values 
+and a few humidity values are 0, which are probably invalid readings. The weather category 4 
+has only one record. Casual and registered are not used as model inputs because they add up 
+to the target.

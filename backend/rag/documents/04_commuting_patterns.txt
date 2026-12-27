@@ -1,0 +1,18 @@
+Title: Commuting Patterns and Rush Hours
+Source: https://en.wikipedia.org/wiki/Commuting
+
+Commuting is the regular travel between home and work or school. It creates rush hours, 
+which are periods when many people travel at the same time, usually in the morning and 
+in the late afternoon or evening.
+
+In bike sharing, working days typically show two peaks: one in the morning, when people 
+travel to work, and a bigger one in the evening, when they return. On non-working days, 
+such as weekends and holidays, the two sharp peaks disappear and demand forms one wider 
+peak around midday and early afternoon.
+
+Registered users, such as members, tend to follow commuting patterns more closely. Casual 
+users, who rent without a membership, are more active at leisure times such as weekends 
+and afternoons.
+
+Operators use these patterns to make sure bikes are available at busy stations before rush 
+hours and to schedule maintenance when demand is low, such as at night.
