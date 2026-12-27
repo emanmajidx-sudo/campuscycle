@@ -1,0 +1,21 @@
+Title: Factors That Drive Bike Rental Demand
+Source: https://www.kaggle.com/c/bike-sharing-demand
+
+Rental demand depends on several groups of factors.
+
+Time factors: hour of day and day of week matter the most. Demand is low at night and 
+rises in the morning and evening.
+
+Calendar factors: working days, weekends and holidays have different patterns. On working 
+days there are two rush-hour peaks because many people commute. On weekends and holidays 
+demand has one broad peak around midday, which suggests leisure trips.
+
+Weather factors: temperature, humidity, wind speed and the weather type affect demand. 
+Comfortable, clear weather increases rentals. Rain, snow, mist and very high humidity
+reduce rentals.
+
+Season and year: demand differs between seasons, and a growing system can have higher 
+demand in later years because more people use it.
+
+No single factor explains demand alone. Hour of day combined with working day and 
+weather gives the best picture.

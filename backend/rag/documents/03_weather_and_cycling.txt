@@ -1,0 +1,16 @@
+Title: Weather and Its Effect on Cycling
+Source: https://en.wikipedia.org/wiki/Cycling
+
+Weather has a clear effect on how many people choose to cycle. Mild, dry and clear 
+conditions encourage cycling, while rain, snow, strong wind and very cold or very hot 
+temperatures discourage it. Rain and snow also make cycling less safe because roads 
+become slippery and visibility gets worse.
+
+In bike-sharing data, weather is often recorded as simple categories, such as clear, 
+mist, light rain or snow, and heavy rain or snow. Heavy rain or snow is rare, so there 
+are few records for it. This makes it hard to measure its effect reliably.
+
+Temperature and the feels-like temperature are related to each other and move together. 
+Humidity is related to rainy or misty days. These weather features help a model predict 
+demand, but they explain only part of the variation. The time of day usually has a 
+stronger effect.
