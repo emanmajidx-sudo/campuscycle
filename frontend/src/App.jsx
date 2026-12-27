@@ -4,6 +4,7 @@ import Explore from "./pages/Explore.jsx";
 import Insights from "./pages/Insights.jsx";
 import Predictions from "./pages/Predictions.jsx";
 import Assistant from "./pages/Assistant.jsx";
+import Robot from "./Robot.jsx";
 import About from "./pages/About.jsx";
 import "./App.css";
 
@@ -42,6 +43,7 @@ export default function App() {
           <Route path="/about" element={<About />} />
         </Routes>
       </main>
+      <Robot />
     </div>
   );
 }
