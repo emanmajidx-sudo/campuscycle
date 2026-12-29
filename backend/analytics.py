@@ -54,3 +54,17 @@ class PredictInput(BaseModel):
 def predict(item: PredictInput):
     value = model.predict(pd.DataFrame([item.model_dump()]))[0]
     return {"predicted_rentals": max(0, round(float(value)))}
+
+@router.get("/insights")
+def insights():
+    def average(column, names):
+        means = df.groupby(column)["count"].mean().round(1)
+        return [{"name": names[key], "count": float(value)} for key, value in means.items()]
+
+    hourly = df.pivot_table(index="hour", columns="workingday", values="count", aggfunc="mean").round(1)
+    return {
+        "hourly": [{"hour": int(h), "working": float(r[1]), "off": float(r[0])} for h, r in hourly.iterrows()],
+        "season": average("season", {1: "Spring", 2: "Summer", 3: "Fall", 4: "Winter"}),
+        "weather": average("weather", {1: "Clear", 2: "Mist", 3: "Rain/Snow"}),
+        "year": average("year", {2011: "2011", 2012: "2012"}),
+    }
