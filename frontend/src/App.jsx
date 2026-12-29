@@ -41,6 +41,7 @@ export default function App() {
           <Route path="/predictions" element={<Predictions />} />
           <Route path="/assistant" element={<Assistant />} />
           <Route path="/about" element={<About />} />
+          <Route path="*" element={<h1>Page not found</h1>} />
         </Routes>
       </main>
       <Robot />
