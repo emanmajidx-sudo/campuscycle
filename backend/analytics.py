@@ -2,7 +2,7 @@ from pathlib import Path
 import joblib
 import pandas as pd
 from fastapi import APIRouter
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 router = APIRouter()
 BASE = Path(__file__).parent
@@ -37,18 +37,19 @@ def trends(year: int | None = None, season: int | None = None):
     hourly = data.groupby("hour", as_index=False)["count"].mean().round(1)
     return hourly.to_dict("records")
 
+
 class PredictInput(BaseModel):
-    season: int
-    weather: int
-    hour: int
-    month: int
-    dayofweek: int
-    holiday: int
-    workingday: int
-    temp: float
-    humidity: float
-    windspeed: float
-    year: int
+    season: int = Field(ge=1, le=4)
+    weather: int = Field(ge=1, le=3)
+    hour: int = Field(ge=0, le=23)
+    month: int = Field(ge=1, le=12)
+    dayofweek: int = Field(ge=0, le=6)
+    holiday: int = Field(ge=0, le=1)
+    workingday: int = Field(ge=0, le=1)
+    temp: float = Field(ge=0.82, le=41.0)
+    humidity: float = Field(ge=0, le=100)
+    windspeed: float = Field(ge=0, le=56.997)
+    year: int = Field(ge=2011, le=2012)
 
 @router.post("/predict")
 def predict(item: PredictInput):
