@@ -3,7 +3,7 @@ uvicorn[standard]
 python-dotenv
 pandas
 numpy
-scikit-learn
+scikit-learn==1.10.0
 joblib
 langchain
 langchain-community

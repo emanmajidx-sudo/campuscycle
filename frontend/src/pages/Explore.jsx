@@ -8,7 +8,7 @@ export default function Explore() {
   const [data, setData] = useState({ total: 0, rows: [] });
 
   useEffect(() => {
-    const params = new URLSearchParams({ search, page });
+    const params = new URLSearchParams({ search: search.trim(), page });
     fetch(`${API_URL}/records?${params}`)
       .then((r) => r.json())
       .then(setData)
@@ -21,6 +21,7 @@ export default function Explore() {
       <input placeholder="Search date, e.g. 2012-07" value={search}
         onChange={(e) => { setSearch(e.target.value); setPage(1); }} />
       <p>{data.total} records</p>
+      <div style={{ overflowX: "auto" }}>
       <table style={{ width: "100%" }}>
         <thead><tr>{COLUMNS.map((c) => <th key={c}>{c}</th>)}</tr></thead>
         <tbody>
@@ -29,6 +30,8 @@ export default function Explore() {
           ))}
         </tbody>
       </table>
+      </div>
+      <p>Season: 1 Spring, 2 Summer, 3 Fall, 4 Winter. Weather: 1 Clear, 2 Mist, 3 Light rain/snow, 4 Heavy rain.</p>
       <button disabled={page === 1} onClick={() => setPage(page - 1)}>Previous</button>
       {" "}Page {page}{" "}
       <button disabled={page * 20 >= data.total} onClick={() => setPage(page + 1)}>Next</button>

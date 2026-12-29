@@ -34,6 +34,7 @@ export default function About() {
       <h3>Limitations</h3>
       <ul>
         <li>Data covers one city and only two years.</li>
+        <li>The training file contains only days 1 to 19 of each month, so totals are not full-year totals.</li>
         <li>Errors are largest at rush hours (8:00, 17:00, 18:00).</li>
         <li>A linear model cannot fully capture how hour and working day interact.</li>
         <li>The assistant only knows a small set of documents and can make mistakes.</li>

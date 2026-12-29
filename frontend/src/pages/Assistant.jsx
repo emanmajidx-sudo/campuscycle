@@ -31,11 +31,12 @@ export default function Assistant() {
       <form onSubmit={ask}>
         <input
           value={question}
+          maxLength={300}
           onChange={(e) => setQuestion(e.target.value)}
           placeholder="What affects bike demand?"
           style={{ width: "70%", padding: 8, marginRight: 8 }}
         />
-        <button>Ask</button>
+        <button disabled={status === "Searching..."}>Ask</button>
       </form>
       <p>{status}</p>
       {result && (

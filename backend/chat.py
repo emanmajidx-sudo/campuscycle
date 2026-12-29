@@ -6,7 +6,7 @@ import pandas as pd
 import requests
 from dotenv import load_dotenv
 from fastapi import APIRouter
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from langchain_community.vectorstores import FAISS
 from rag.embedder import Embedder
 
@@ -55,7 +55,7 @@ def ask_llm(question, context):
     return response.json()["choices"][0]["message"]["content"].strip()
 
 class Question(BaseModel):
-    question: str
+    question: str = Field(min_length=1, max_length=300)
 
 @router.post("/chat")
 def chat(q: Question):
