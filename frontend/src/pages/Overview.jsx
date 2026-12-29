@@ -35,6 +35,7 @@ export default function Overview() {
     <div>
       <h1>Overview</h1>
       <p>{error}</p>
+      {!kpis && !error && <p>Loading... the first load can take a minute.</p>}
       <select value={year} onChange={(e) => setYear(e.target.value)}>
         <option value="">All years</option>
         {filters.years.map((y) => <option key={y} value={y}>{y}</option>)}

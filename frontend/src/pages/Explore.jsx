@@ -6,13 +6,18 @@ export default function Explore() {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [data, setData] = useState({ total: 0, rows: [] });
+  const [status, setStatus] = useState("Loading... the first load can take a minute.");
+
 
   useEffect(() => {
     const params = new URLSearchParams({ search: search.trim(), page });
-    fetch(`${API_URL}/records?${params}`)
-      .then((r) => r.json())
-      .then(setData)
-      .catch(() => setData({ total: 0, rows: [] }));
+    fetch(${API_URL}/records?${params})
+      .then((r) => {
+        if (!r.ok) throw new Error();
+        return r.json();
+      })
+      .then((d) => { setData(d); setStatus(""); })
+      .catch(() => setStatus("Could not load data. Please refresh."));
   }, [search, page]);
 
   return (
@@ -20,7 +25,7 @@ export default function Explore() {
       <h1>Explore Data</h1>
       <input placeholder="Search date, e.g. 2012-07" value={search}
         onChange={(e) => { setSearch(e.target.value); setPage(1); }} />
-      <p>{data.total} records</p>
+      <p>{status || `${data.total} records`}</p>
       <div style={{ overflowX: "auto" }}>
       <table style={{ width: "100%" }}>
         <thead><tr>{COLUMNS.map((c) => <th key={c}>{c}</th>)}</tr></thead>
