@@ -41,10 +41,10 @@ export default function Assistant() {
       {result && (
         <>
           <p style={{ whiteSpace: "pre-wrap" }}>{result.answer}</p>
-          <h3>Sources</h3>
+          {result.sources.length > 0 && <h3>Sources</h3>}
           <ul>
             {result.sources.map((s, i) => (
-              <li key={i}>{s.source}</li>
+              <li key={i}><a href={s.url} target="_blank" rel="noreferrer">{s.source}</a></li>
             ))}
           </ul>
         </>
